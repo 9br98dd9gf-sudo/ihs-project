@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Health Resources Hub</title>
+    <title>Student Health Hub - Your Guide to Wellness</title>
     <style>
         * {
             margin: 0;
@@ -12,940 +12,996 @@
         }
 
         :root {
-            --primary-green: #4CAF50;
-            --primary-blue: #2196F3;
-            --primary-purple: #9C27B0;
-            --bg-color: #f5f7fa;
-            --card-bg: #ffffff;
-            --text-dark: #2c3e50;
-            --text-light: #7f8c8d;
+            --mental-color: #667eea;
+            --physical-color: #f5576c;
+            --nutrition-color: #4facfe;
+            --sexual-color: #fa709a;
+            --trans-color: #a8edea;
+            --detox-color: #d299c2;
+            --recovery-color: #89f7fe;
         }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            color: var(--text-dark);
+            line-height: 1.8;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f5576c 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        nav {
+            background: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            background: var(--mental-color);
+            color: white;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 2rem;
         }
 
-        /* Landing Page Styles */
-        .landing-page {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
+        .hero-section {
             text-align: center;
-            padding: 40px 20px;
-        }
-
-        .landing-page h1 {
-            font-size: 3rem;
-            color: white;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .landing-page p {
-            font-size: 1.3rem;
-            color: rgba(255,255,255,0.9);
-            margin-bottom: 50px;
-            max-width: 600px;
-        }
-
-        .choice-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            width: 100%;
-            max-width: 1000px;
-        }
-
-        .choice-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 40px 30px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .choice-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-
-        .choice-card.mental {
-            border-top: 5px solid var(--primary-purple);
-        }
-
-        .choice-card.physical {
-            border-top: 5px solid var(--primary-blue);
-        }
-
-        .choice-card.nutrition {
-            border-top: 5px solid var(--primary-green);
-        }
-
-        .choice-icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
-        }
-
-        .choice-card h2 {
-            font-size: 1.8rem;
-            margin-bottom: 15px;
-            color: var(--text-dark);
-        }
-
-        .choice-card p {
-            color: var(--text-light);
-            font-size: 1rem;
-        }
-
-        /* Content Pages */
-        .content-page {
-            display: none;
-            padding: 40px 20px;
-        }
-
-        .content-page.active {
-            display: block;
-        }
-
-        .back-button {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 30px;
-            text-decoration: none;
-            margin-bottom: 30px;
-            transition: background 0.3s ease;
-            cursor: pointer;
-            border: none;
-            font-size: 1rem;
-        }
-
-        .back-button:hover {
-            background: rgba(255,255,255,0.3);
-        }
-
-        .page-header {
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 20px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        .page-header h1 {
-            font-size: 2.5rem;
-            color: var(--text-dark);
-            margin-bottom: 15px;
-        }
-
-        .page-header p {
-            color: var(--text-light);
-            font-size: 1.1rem;
-            line-height: 1.6;
-        }
-
-        .section {
-            background: var(--card-bg);
-            padding: 30px;
+            padding: 3rem 2rem;
+            background: white;
             border-radius: 15px;
-            margin-bottom: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
 
-        .section h2 {
-            color: var(--text-dark);
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid;
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
 
-        .section.mental h2 {
-            border-color: var(--primary-purple);
+        .content-section h2 {
+            font-size: 2rem;
+            color: var(--mental-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--mental-color);
+            padding-bottom: 0.5rem;
         }
 
-        .section.physical h2 {
-            border-color: var(--primary-blue);
+        .content-section h3 {
+            font-size: 1.4rem;
+            color: #764ba2;
+            margin: 2rem 0 1rem 0;
         }
 
-        .section.nutrition h2 {
-            border-color: var(--primary-green);
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid var(--mental-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
         }
 
-        .resource-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
+        .key-points {
+            background: #fff9e6;
+            border-left: 4px solid #f5a623;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
         }
 
-        .resource-card {
-            background: var(--bg-color);
-            padding: 20px;
-            border-radius: 10px;
-            transition: transform 0.3s ease;
+        .key-points h4 {
+            color: #f5a623;
+            margin-bottom: 0.8rem;
         }
 
-        .resource-card:hover {
+        .key-points ul {
+            margin-left: 1.5rem;
+        }
+
+        .resource-link {
+            display: block;
+            background: #f8f9ff;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e7ff;
+        }
+
+        .resource-link:hover {
+            background: #e0e7ff;
             transform: translateX(5px);
         }
 
-        .resource-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-            color: var(--text-dark);
+        .resource-link strong {
+            color: var(--mental-color);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
         }
 
-        .resource-card p {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            line-height: 1.5;
-            margin-bottom: 15px;
-        }
-
-        .resource-card a {
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: opacity 0.3s ease;
-        }
-
-        .resource-card a:hover {
-            opacity: 0.9;
-        }
-
-        .citation {
-            font-size: 0.75rem;
-            color: var(--text-light);
-            margin-top: 8px;
-        }
-
-        .citation sup {
-            color: #667eea;
-            font-weight: bold;
-        }
-
-        /* BMI Chart Section */
         .bmi-section {
-            text-align: center;
-            padding: 30px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .bmi-section h3 {
+            color: white;
+            margin-bottom: 1rem;
         }
 
         .bmi-chart {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .bmi-chart img {
             max-width: 100%;
             height: auto;
             border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
         }
 
-        .bmi-calculator-link {
+        .bmi-calculator-btn {
             display: inline-block;
-            margin-top: 15px;
-            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
-            color: white;
-            padding: 12px 30px;
+            background: white;
+            color: #f5576c;
+            padding: 0.8rem 2rem;
             border-radius: 25px;
             text-decoration: none;
             font-weight: bold;
+            margin-top: 1rem;
         }
 
-        /* References Section */
-        .references-section {
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 20px;
-            margin-top: 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        .warning-box {
+            background: #ffe6e6;
+            border-left: 4px solid #ff4444;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
         }
 
-        .references-section h2 {
-            font-size: 2rem;
-            color: var(--text-dark);
-            margin-bottom: 30px;
-            padding-bottom: 15px;
-            border-bottom: 3px solid #667eea;
+        .tip-box {
+            background: #e6ffe6;
+            border-left: 4px solid #44cc44;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
         }
 
-        .references-list {
-            list-style: none;
-            counter-reset: ref-counter;
+        .references {
+            background: #f8f9fa;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+            border-top: 3px solid var(--mental-color);
         }
 
-        .references-list li {
-            counter-increment: ref-counter;
-            padding: 12px 0;
-            border-bottom: 1px solid #eee;
+        .references h2 {
+            text-align: center;
+            color: var(--mental-color);
+            margin-bottom: 2rem;
+        }
+
+        .references ol {
+            max-width: 900px;
+            margin: 0 auto;
+            padding-left: 2rem;
+        }
+
+        .references li {
+            margin-bottom: 0.8rem;
             font-size: 0.9rem;
-            line-height: 1.5;
+            word-wrap: break-word;
         }
 
-        .references-list li::before {
-            content: "[" counter(ref-counter) "] ";
-            color: #667eea;
-            font-weight: bold;
+        .references a {
+            color: var(--mental-color);
         }
 
-        .references-list a {
-            color: #667eea;
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .superscript {
+            font-size: 0.7em;
+            vertical-align: super;
+            color: var(--mental-color);
             text-decoration: none;
+            margin-left: 2px;
         }
 
-        .references-list a:hover {
-            text-decoration: underline;
-        }
-
-        .category-tag {
-            display: inline-block;
-            padding: 5px 12px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .category-tag.mental {
-            background: rgba(156, 39, 176, 0.1);
-            color: var(--primary-purple);
-        }
-
-        .category-tag.physical {
-            background: rgba(33, 150, 243, 0.1);
-            color: var(--primary-blue);
-        }
-
-        .category-tag.nutrition {
-            background: rgba(76, 175, 80, 0.1);
-            color: var(--primary-green);
-        }
-
-        /* Responsive */
         @media (max-width: 768px) {
-            .landing-page h1 {
-                font-size: 2rem;
-            }
-
-            .landing-page p {
-                font-size: 1rem;
-            }
-
-            .page-header h1 {
-                font-size: 2rem;
-            }
-
-            .resource-grid {
-                grid-template-columns: 1fr;
-            }
+            header h1 { font-size: 2rem; }
+            nav ul { flex-direction: column; align-items: center; }
+            .content-section { padding: 1.5rem; }
         }
     </style>
 </head>
 <body>
-    <!-- Landing Page -->
-    <div class="landing-page" id="landingPage">
-        <h1>🌟 Student Health Resources Hub</h1>
-        <p>Your comprehensive guide to mental, physical, and nutritional wellness. Find the support and tools you need on your journey to better health.</p>
-        
-        <div class="choice-cards">
-            <a href="#mental" class="choice-card mental" onclick="showPage('mental')">
-                <div class="choice-icon">🧠</div>
-                <h2>Mental Health</h2>
-                <p>Resources for mindfulness, coping strategies, meditation, and emotional wellbeing support</p>
-            </a>
+    <header>
+        <h1>🌟 Student Health Hub</h1>
+        <p>Your comprehensive guide to mental, physical, and overall wellness</p>
+    </header>
 
-            <a href="#physical" class="choice-card physical" onclick="showPage('physical')">
-                <div class="choice-icon">💪</div>
-                <h2>Physical Health</h2>
-                <p>Fitness guides, workout plans, health calculators, and physical wellness resources</p>
-            </a>
+    <nav>
+        <ul>
+            <li><a href="#mental">Mental Health</a></li>
+            <li><a href="#physical">Physical Health</a></li>
+            <li><a href="#workout">Fitness</a></li>
+            <li><a href="#nutrition">Nutrition</a></li>
+            <li><a href="#sexual">Sexual Health</a></li>
+            <li><a href="#trans">Trans Health</a></li>
+            <li><a href="#detox">Sobriety</a></li>
+            <li><a href="#recovery">Recovery</a></li>
+        </ul>
+    </nav>
 
-            <a href="#nutrition" class="choice-card nutrition" onclick="showPage('nutrition')">
-                <div class="choice-icon">🥗</div>
-                <h2>Nutrition & More</h2>
-                <p>Nutritional guidance, meal planning, sexual health, trans health, and sobriety resources</p>
-            </a>
-        </div>
-    </div>
-
-    <!-- Mental Health Page -->
-    <div class="content-page" id="mentalPage">
-        <div class="container">
-            <button class="back-button" onclick="showLanding()">← Back to Home</button>
-            
-            <div class="page-header">
-                <h1>🧠 Mental Health Resources</h1>
-                <p>Taking care of your mental health is just as important as physical health. These resources offer support, guidance, and practical tools for managing stress, anxiety, depression, and building healthy coping mechanisms. Remember, seeking help is a sign of strength, not weakness.</p>
-            </div>
-
-            <div class="section mental">
-                <h2>Practice & Conversation Tools</h2>
-                <p>Having someone to talk to or practicing difficult conversations can be incredibly helpful for mental wellness. These platforms provide safe spaces for expression and support.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag mental">Conversation Practice</span>
-                        <h3>Movember Conversations</h3>
-                        <p>A tool designed to help you practice having difficult conversations about mental health. Breaking the silence around mental health starts with learning how to talk about it.<sup>[1]</sup></p>
-                        <a href="https://conversations.movember.com/en/conversations/" target="_blank">Visit Resource</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag mental">Interactive Guide</span>
-                        <h3>You Feel Like Shit</h3>
-                        <p>An interactive self-care guide that helps you identify what you're feeling and provides personalized suggestions for self-care activities based on your current state.<sup>[2]</sup></p>
-                        <a href="https://youfeellikeshit.com/" target="_blank">Visit Resource</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section mental">
-                <h2>Meditation & Mindfulness</h2>
-                <p>Meditation and mindfulness practices have been scientifically proven to reduce stress, improve focus, and enhance overall mental wellbeing. These resources guide you through various techniques.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag mental">Meditation Guide</span>
-                        <h3>What is Meditation Good For?</h3>
-                        <p>A comprehensive visual guide showing the evidence-based benefits of different meditation and mindfulness practices, helping you choose the right technique for your needs.<sup>[3]</sup></p>
-                        <a href="https://informationisbeautiful.net/visualizations/what-is-meditation-mindfulness-good-for/" target="_blank">View Guide</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag mental">Mobile App</span>
-                        <h3>Mindfulness Coach</h3>
-                        <p>A free mobile app that provides guided meditations, breathing exercises, and mindfulness training. Originally developed for veterans but helpful for anyone seeking calm.<sup>[4]</sup></p>
-                        <a href="https://mobile.va.gov/app/mindfulness-coach" target="_blank">Download App</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section mental">
-                <h2>Coping Skills & Strategies</h2>
-                <p>Developing healthy coping mechanisms is essential for managing life's challenges. These resources provide practical strategies and techniques.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag mental">Skills Document</span>
-                        <h3>Coping Skills Collection</h3>
-                        <p>A comprehensive document containing various coping strategies and techniques for managing stress, anxiety, and difficult emotions. Includes both immediate and long-term strategies.<sup>[5]</sup></p>
-                        <a href="https://docs.google.com/document/d/1KI1kzj6Bjx_O3ggYXfgEuTtOsLiCW0V-JeWpTyX5OOU/edit" target="_blank">Access Document</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Physical Health Page -->
-    <div class="content-page" id="physicalPage">
-        <div class="container">
-            <button class="back-button" onclick="showLanding()">← Back to Home</button>
-            
-            <div class="page-header">
-                <h1>💪 Physical Health Resources</h1>
-                <p>Physical health encompasses fitness, flexibility, sleep, and overall bodily wellness. These resources provide evidence-based information, workout programs, and tools to help you build and maintain a healthy body.</p>
-            </div>
-
-            <div class="section physical">
-                <h2>General Health Information</h2>
-                <p>Understanding the basics of health and wellness is the foundation for making informed decisions about your physical wellbeing.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag physical">Health Education</span>
-                        <h3>KidsHealth</h3>
-                        <p>Reliable health information written by doctors and health professionals. Covers topics from nutrition and fitness to diseases and conditions in an accessible way.<sup>[6]</sup></p>
-                        <a href="https://kidshealth.org/" target="_blank">Visit Site</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag physical">Fitness Knowledge</span>
-                        <h3>The Fitness Wiki</h3>
-                        <p>A comprehensive resource for evidence-based fitness information, including workout programs, nutrition advice, and supplement guides backed by scientific research.<sup>[7]</sup></p>
-                        <a href="https://thefitness.wiki/" target="_blank">Explore Wiki</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section physical">
-                <h2>Workout & Training Programs</h2>
-                <p>Structured workout programs help you achieve specific fitness goals safely and effectively. These resources offer programs for all levels.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag physical">Free Workouts</span>
-                        <h3>Darebee</h3>
-                        <p>Free visual workout programs and fitness resources. No equipment needed for many programs, making fitness accessible to everyone regardless of budget.<sup>[8]</sup></p>
-                        <a href="https://darebee.com/" target="_blank">Get Workouts</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag physical">Calisthenics</span>
-                        <h3>Hybrid Calisthenics</h3>
-                        <p>A beginner-friendly approach to bodyweight training with detailed progressions and modifications. Perfect for building strength without gym equipment.<sup>[9]</sup></p>
-                        <a href="https://www.hybridcalisthenics.com/" target="_blank">Start Training</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag physical">Flexibility</span>
-                        <h3>r/Flexibility Community</h3>
-                        <p>A supportive community focused on improving flexibility and mobility through stretching routines and shared experiences.<sup>[10]</sup></p>
-                        <a href="https://www.reddit.com/r/flexibility/" target="_blank">Join Community</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section physical">
-                <h2>Weight Management</h2>
-                <p>Whether you're looking to gain, lose, or maintain weight, these resources provide science-based approaches and supportive communities.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag physical">Weight Gain</span>
-                        <h3>r/Gainit</h3>
-                        <p>A community for people looking to gain weight in a healthy way. Offers advice on nutrition, training, and tracking progress for hardgainers.<sup>[11]</sup></p>
-                        <a href="https://www.reddit.com/r/gainit/" target="_blank">Visit Community</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag physical">Weight Loss</span>
-                        <h3>r/Loseit</h3>
-                        <p>A supportive community for sustainable weight loss. Focuses on healthy habits rather than quick fixes, with emphasis on long-term success.<sup>[12]</sup></p>
-                        <a href="https://www.reddit.com/r/loseit/" target="_blank">Join Support</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag physical">Side Effects Info</span>
-                        <h3>Weight Loss Side Effects Guide</h3>
-                        <p>Information about potential side effects and changes you might experience during weight loss, helping you understand what's normal and when to seek help.<sup>[13]</sup></p>
-                        <a href="https://weight-loss-side-effects.netlify.app/" target="_blank">Learn More</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section physical bmi-section">
-                <h2>BMI Calculator & Chart</h2>
-                <p>Body Mass Index (BMI) is a screening tool that can indicate whether a person is underweight, normal weight, overweight, or obese. While not perfect, it's a useful starting point for understanding your health status.</p>
-                
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/BMI_chart.png" alt="BMI Chart showing weight categories" class="bmi-chart">
-                
-                <div>
-                    <p>Use this chart as a general reference. Remember that BMI doesn't account for muscle mass, bone density, or body composition.<sup>[14]</sup></p>
-                    <a href="https://www.nhlbi.nih.gov/calculate-your-bmi" class="bmi-calculator-link" target="_blank">Calculate Your BMI</a>
-                </div>
-            </div>
-
-            <div class="section physical">
-                <h2>Sleep & Recovery</h2>
-                <p>Quality sleep is essential for physical recovery, mental health, and overall wellbeing. These guides help you optimize your sleep.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag physical">Sleep Guide</span>
-                        <h3>Comprehensive Sleep Guide</h3>
-                        <p>Evidence-based information on sleep optimization, including sleep cycles, environment optimization, and troubleshooting common sleep issues.<sup>[15]</sup></p>
-                        <a href="https://rentry.co/sleepguide" target="_blank">Read Guide</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag physical">Insomnia Help</span>
-                        <h3>Insomnia Guide</h3>
-                        <p>Specific strategies and techniques for managing insomnia, including cognitive behavioral approaches and lifestyle modifications.<sup>[16]</sup></p>
-                        <a href="https://clarasguide.valeena.workers.dev/Guides/insomnia-guide/" target="_blank">Get Help</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section physical">
-                <h2>Fitness Tracking Tools</h2>
-                <p>Tracking your progress helps you stay motivated and make informed adjustments to your fitness routine. These open-source tools respect your privacy.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag physical">Scale App</span>
-                        <h3>OpenScale</h3>
-                        <p>A free, open-source app for tracking weight and other body measurements. Supports multiple users and exports data for analysis.<sup>[17]</sup></p>
-                        <a href="https://github.com/oliexdev/openscale" target="_blank">Download</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag physical">Workout Tracker</span>
-                        <h3>Trale</h3>
-                        <p>An open-source fitness tracker for monitoring workouts, progress photos, and body measurements with privacy-focused design.<sup>[18]</sup></p>
-                        <a href="https://github.com/QuantumPhysique/trale" target="_blank">Get App</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag physical">Activity Tracker</span>
-                        <h3>OpenTracks</h3>
-                        <p>A privacy-friendly GPS tracker for running, cycling, and other outdoor activities. No cloud dependency, your data stays on your device.<sup>[19]</sup></p>
-                        <a href="https://opentracksapp.com/" target="_blank">Download</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Nutrition & More Page -->
-    <div class="content-page" id="nutritionPage">
-        <div class="container">
-            <button class="back-button" onclick="showLanding()">← Back to Home</button>
-            
-            <div class="page-header">
-                <h1>🥗 Nutrition, Sexual Health & Wellness Resources</h1>
-                <p>This section covers nutritional guidance, sexual health education, transgender health resources, and support for those working on sobriety or reducing harmful behaviors. All information is meant to complement, not replace, professional medical advice.</p>
-            </div>
-
-            <!-- Nutritional Health -->
-            <div class="section nutrition">
-                <h2>Nutritional Health</h2>
-                <p>Proper nutrition fuels your body and mind. These resources help you understand food, track intake, and make informed dietary choices.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag nutrition">Food Database</span>
-                        <h3>Open Food Facts</h3>
-                        <p>A free, collaborative database of food products from around the world. Scan barcodes to get nutritional information, ingredients, and health ratings.<sup>[20]</sup></p>
-                        <a href="https://world.openfoodfacts.org/" target="_blank">Search Foods</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag nutrition">Nutrition Science</span>
-                        <h3>The Nutrition Source</h3>
-                        <p>Evidence-based nutrition information from Harvard T.H. Chan School of Public Health. Reliable information on diets, foods, and nutritional science.<sup>[21]</sup></p>
-                        <a href="https://nutritionsource.hsph.harvard.edu/" target="_blank">Learn More</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag nutrition">Meal Planning</span>
-                        <h3>Eat This Much</h3>
-                        <p>An automatic meal planner that creates customized meal plans based on your dietary preferences, goals, and available ingredients.<sup>[22]</sup></p>
-                        <a href="https://www.eatthismuch.com/" target="_blank">Plan Meals</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag nutrition">Calorie Tracking</span>
-                        <h3>Cronometer</h3>
-                        <p>Detailed nutrition tracking that goes beyond calories to track micronutrients, vitamins, and minerals. Great for ensuring nutritional adequacy.<sup>[23]</sup></p>
-                        <a href="https://cronometer.com/" target="_blank">Start Tracking</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag nutrition">Hydration</span>
-                        <h3>Urine Color Chart</h3>
-                        <p>A simple visual guide to check your hydration status. Proper hydration is essential for physical and mental performance.<sup>[24]</sup></p>
-                        <a href="https://www.southtees.nhs.uk/wp-content/uploads/2022/08/Urine-colour-chart.pdf" target="_blank">View Chart</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag nutrition">Caffeine Info</span>
-                        <h3>Caffeine Informer</h3>
-                        <p>Comprehensive information about caffeine content in various products and the effects of caffeine on health, including safety guidelines.<sup>[25]</sup></p>
-                        <a href="https://www.caffeineinformer.com/" target="_blank">Learn About Caffeine</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sexual Health -->
-            <div class="section">
-                <h2 style="border-color: #E91E63;">Sexual Health</h2>
-                <p>Sexual health is an important part of overall wellbeing. These resources provide accurate, non-judgmental information about sexual health, pregnancy, and related topics.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(233, 30, 99, 0.1); color: #E91E63;">Comprehensive Resources</span>
-                        <h3>Planned Parenthood</h3>
-                        <p>Trusted information on sexual health, contraception, STI testing, and reproductive health services. Offers both online resources and in-person care.<sup>[26]</sup></p>
-                        <a href="https://www.plannedparenthood.org/" target="_blank">Visit Site</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(233, 30, 99, 0.1); color: #E91E63;">Sex Education</span>
-                        <h3>Scarleteen</h3>
-                        <p>Inclusive, comprehensive sex education for teens and young adults. Covers relationships, identity, consent, and sexual health in an accessible way.<sup>[27]</sup></p>
-                        <a href="https://www.scarleteen.com/" target="_blank">Learn More</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(233, 30, 99, 0.1); color: #E91E63;">Pregnancy Resources</span>
-                        <h3>American Pregnancy Association</h3>
-                        <p>Information on pregnancy, fertility, and family planning. Includes pregnancy calculators and week-by-week guides.<sup>[28]</sup></p>
-                        <a href="https://americanpregnancy.org/" target="_blank">Get Info</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(233, 30, 99, 0.1); color: #E91E63;">Reproductive Choice</span>
-                        <h3>Safe2Choose</h3>
-                        <p>Provides information and support for safe abortion care. Offers counseling and connects people with verified healthcare providers.<sup>[29]</sup></p>
-                        <a href="https://safe2choose.org/" target="_blank">Get Support</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Trans Health -->
-            <div class="section">
-                <h2 style="border-color: #5C6BC0;">Transgender Health Resources</h2>
-                <p>These resources provide information and support for transgender and gender-diverse individuals, including hormone therapy information, voice training, and community support.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(92, 107, 192, 0.1); color: #5C6BC0;">Harm Reduction</span>
-                        <h3>Trans Harm Reduction</h3>
-                        <p>Evidence-based information on safer hormone use, testing, and healthcare resources. Focuses on keeping people safe while accessing care.<sup>[30]</sup></p>
-                        <a href="https://transharmreduction.org/" target="_blank">Access Resources</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(92, 107, 192, 0.1); color: #5C6BC0;">Science-Based Info</span>
-                        <h3>Transfem Science</h3>
-                        <p>Scientific information about feminizing hormone therapy and transition-related care, with citations to peer-reviewed research.<sup>[31]</sup></p>
-                        <a href="https://transfemscience.org/" target="_blank">Read Research</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(92, 107, 192, 0.1); color: #5C6BC0;">Voice Training</span>
-                        <h3>Acoustic Gender Space</h3>
-                        <p>Free resources for voice and communication training, including exercises and guides for achieving vocal goals.<sup>[32]</sup></p>
-                        <a href="https://acousticgender.space/" target="_blank">Train Voice</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(92, 107, 192, 0.1); color: #5C6BC0;">Community Knowledge</span>
-                        <h3>Trans Reads</h3>
-                        <p>A curated collection of articles, guides, and resources created by and for the transgender community.<sup>[33]</sup></p>
-                        <a href="https://transreads.org/" target="_blank">Browse Library</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(92, 107, 192, 0.1); color: #5C6BC0;">Understanding Dysphoria</span>
-                        <h3>Gender Dysphoria FYI</h3>
-                        <p>Information and resources for understanding and coping with gender dysphoria, including strategies and community support.<sup>[34]</sup></p>
-                        <a href="https://genderdysphoria.fyi/" target="_blank">Learn More</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Detoxing & Sobriety -->
-            <div class="section">
-                <h2 style="border-color: #FF9800;">Detoxing & Sobriety Support</h2>
-                <p>Whether you're looking to reduce screen time, overcome substance use, or break other harmful patterns, these resources offer support and practical tools.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(255, 152, 0, 0.1); color: #FF9800;">Digital Detox</span>
-                        <h3>r/NoSurf Guide</h3>
-                        <p>Community-driven resources for reducing problematic internet and social media use. Includes practical tips and support from others on the same journey.<sup>[35]</sup></p>
-                        <a href="https://www.reddit.com/r/nosurf/wiki/index/" target="_blank">Get Started</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(255, 152, 0, 0.1); color: #FF9800;">Sobriety Tracking</span>
-                        <h3>I Am Sober</h3>
-                        <p>An app that helps track sobriety milestones, provides daily pledges, and connects you with a supportive community working toward similar goals.<sup>[36]</sup></p>
-                        <a href="https://iamsober.com/" target="_blank">Download App</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(255, 152, 0, 0.1); color: #FF9800;">Support Organization</span>
-                        <h3>Drug Free World</h3>
-                        <p>Educational resources about drugs and their effects, along with support for those seeking to live drug-free lives.<sup>[37]</sup></p>
-                        <a href="https://drugfree.org/" target="_blank">Get Help</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(255, 152, 0, 0.1); color: #FF9800;">App Blockers</span>
-                        <h3>Open Source Detox Tools</h3>
-                        <p>Collection of free, open-source apps for blocking distracting applications and reducing screen time on Android devices.<sup>[38]</sup></p>
-                        <a href="https://github.com/flxapps/DetoxDroid" target="_blank">Explore Tools</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Porn Quitting -->
-            <div class="section">
-                <h2 style="border-color: #9C27B0;">Pornography Recovery Resources</h2>
-                <p>For those who feel their pornography use has become problematic, these resources offer support, strategies, and community for recovery.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(156, 39, 176, 0.1); color: #9C27B0;">Recovery Method</span>
-                        <h3>Easy Peasy Method</h3>
-                        <p>A free ebook and method for overcoming pornography addiction using cognitive reframing techniques. Available in multiple formats.<sup>[39]</sup></p>
-                        <a href="https://easypeasymethod.org/" target="_blank">Get Started</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(156, 39, 176, 0.1); color: #9C27B0;">Content Filtering</span>
-                        <h3>Plucky Filter</h3>
-                        <p>Customizable content filtering software that helps block access to unwanted content across devices.<sup>[40]</sup></p>
-                        <a href="https://pluckyfilter.com/" target="_blank">Learn More</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(156, 39, 176, 0.1); color: #9C27B0;">Media Ratings</span>
-                        <h3>Common Sense Media</h3>
-                        <p>Independent reviews and age ratings for movies, TV, games, and other media to help make informed choices.<sup>[41]</sup></p>
-                        <a href="https://www.commonsensemedia.org/" target="_blank">Check Ratings</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(156, 39, 176, 0.1); color: #9C27B0;">Support Groups</span>
-                        <h3>SAA Recovery</h3>
-                        <p>Sex Addicts Anonymous offers a program of recovery through group support and structured steps.<sup>[42]</sup></p>
-                        <a href="https://saa-recovery.org/" target="_blank">Find Meetings</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag" style="background: rgba(156, 39, 176, 0.1); color: #9C27B0;">Alternative Approach</span>
-                        <h3>SMART Recovery</h3>
-                        <p>Science-based recovery program that teaches self-empowerment and cognitive-behavioral tools for overcoming addictive behaviors.<sup>[43]</sup></p>
-                        <a href="https://smartrecovery.org/" target="_blank">Explore Program</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Additional Fitness Apps -->
-            <div class="section physical">
-                <h2>Additional Fitness Apps & Tools</h2>
-                <p>More digital tools to support your fitness journey, from workout tracking to program management.</p>
-                
-                <div class="resource-grid">
-                    <div class="resource-card">
-                        <span class="category-tag physical">Workout Planner</span>
-                        <h3>Boostcamp</h3>
-                        <p>Free workout programming app with programs from respected coaches. Track workouts and progress with built-in logging.<sup>[44]</sup></p>
-                        <a href="https://www.boostcamp.app/" target="_blank">Get App</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag physical">Progress Tracker</span>
-                        <h3>Hevy</h3>
-                        <p>Modern workout tracker with exercise library, progress charts, and social features to stay motivated.<sup>[45]</sup></p>
-                        <a href="https://www.hevyapp.com/" target="_blank">Start Tracking</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag physical">Strength Training</span>
-                        <h3>Strong</h3>
-                        <p>Simple, intuitive workout logger for strength training. Track sets, reps, and weights with easy-to-read progress graphs.<sup>[46]</sup></p>
-                        <a href="https://www.strong.app/" target="_blank">Download</a>
-                    </div>
-
-                    <div class="resource-card">
-                        <span class="category-tag physical">Active Lifestyle</span>
-                        <h3>Active.com</h3>
-                        <p>Find local races, fitness classes, and sporting events. Get training plans and health advice for active living.<sup>[47]</sup></p>
-                        <a href="https://www.active.com/" target="_blank">Get Active</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- References Section (shown on all content pages) -->
     <div class="container">
-        <div class="references-section" id="referencesSection" style="display: none;">
-            <h2>📚 References & Resources</h2>
-            <ol class="references-list">
-                <li>Movember Foundation. "Movember Conversations." <i>Movember</i>. https://conversations.movember.com/en/conversations/</li>
-                <li>Harr, Jace. "You Feel Like Shit: An Interactive Self-Care Guide." <i>Philome.la</i>. https://youfeellikeshit.com/</li>
-                <li>McClean, David. "What is Meditation & Mindfulness Good For?" <i>Information is Beautiful</i>. https://informationisbeautiful.net/visualizations/what-is-meditation-mindfulness-good-for/</li>
-                <li>U.S. Department of Veterans Affairs. "Mindfulness Coach." <i>VA Mobile</i>. https://mobile.va.gov/app/mindfulness-coach</li>
-                <li>Coping Skills Document. Google Docs. https://docs.google.com/document/d/1KI1kzj6Bjx_O3ggYXfgEuTtOsLiCW0V-JeWpTyX5OOU/edit</li>
-                <li>Nemours Foundation. "KidsHealth." <i>KidsHealth.org</i>. https://kidshealth.org/</li>
-                <li>The Fitness Wiki Contributors. "The Fitness Wiki." <i>TheFitness.wiki</i>. https://thefitness.wiki/</li>
-                <li>Darebee Team. "Darebee Visual Fitness Resources." <i>Darebee.com</i>. https://darebee.com/</li>
-                <li>Hybrid Calisthenics. "Hybrid Calisthenics." <i>HybridCalisthenics.com</i>. https://www.hybridcalisthenics.com/</li>
-                <li>Reddit Community. "r/Flexibility." <i>Reddit</i>. https://www.reddit.com/r/flexibility/</li>
-                <li>Reddit Community. "r/Gainit - Weight Gain Support." <i>Reddit</i>. https://www.reddit.com/r/gainit/</li>
-                <li>Reddit Community. "r/Loseit - Weight Loss Support." <i>Reddit</i>. https://www.reddit.com/r/loseit/</li>
-                <li>Weight Loss Side Effects Guide. <i>Netlify</i>. https://weight-loss-side-effects.netlify.app/</li>
-                <li>National Heart, Lung, and Blood Institute. "Calculate Your BMI." <i>NHLBI</i>. https://www.nhlbi.nih.gov/calculate-your-bmi</li>
-                <li>Sleep Guide Contributors. "Comprehensive Sleep Guide." <i>Rentry.co</i>. https://rentry.co/sleepguide</li>
-                <li>Clara's Guide. "Insomnia Guide." <i>Valeena Workers</i>. https://clarasguide.valeena.workers.dev/Guides/insomnia-guide/</li>
-                <li>OpenScale Developers. "OpenScale - Open Source Scale App." <i>GitHub</i>. https://github.com/oliexdev/openscale</li>
-                <li>Quantum Physique. "Trale - Fitness Tracker." <i>GitHub</i>. https://github.com/QuantumPhysique/trale</li>
-                <li>OpenTracks Team. "OpenTracks - Privacy Friendly GPS Tracker." <i>OpenTracksApp.com</i>. https://opentracksapp.com/</li>
-                <li>Open Food Facts Contributors. "Open Food Facts - Free Food Database." <i>World.OpenFoodFacts.org</i>. https://world.openfoodfacts.org/</li>
-                <li>Harvard T.H. Chan School of Public Health. "The Nutrition Source." <i>HSPh.Harvard.edu</i>. https://nutritionsource.hsph.harvard.edu/</li>
-                <li>Eat This Much. "Automatic Meal Planner." <i>EatThisMuch.com</i>. https://www.eatthismuch.com/</li>
-                <li>Cronometer. "Nutrition Tracker." <i>Cronometer.com</i>. https://cronometer.com/</li>
-                <li>South Tees NHS. "Urine Colour Chart." <i>SouthTees.nhs.uk</i>. https://www.southtees.nhs.uk/wp-content/uploads/2022/08/Urine-colour-chart.pdf</li>
-                <li>Caffeine Informer. "Caffeine Content & Information." <i>CaffeineInformer.com</i>. https://www.caffeineinformer.com/</li>
-                <li>Planned Parenthood Federation of America. "Planned Parenthood." <i>PlannedParenthood.org</i>. https://www.plannedparenthood.org/</li>
-                <li>Scarleteen. "Inclusive Sex Education." <i>Scarleteen.com</i>. https://www.scarleteen.com/</li>
-                <li>American Pregnancy Association. "Pregnancy & Family Planning." <i>AmericanPregnancy.org</i>. https://americanpregnancy.org/</li>
-                <li>Safe2Choose. "Safe Abortion Care Support." <i>Safe2Choose.org</i>. https://safe2choose.org/</li>
-                <li>Trans Harm Reduction. "Safer Hormone Use Resources." <i>TransHarmReduction.org</i>. https://transharmreduction.org/</li>
-                <li>Transfem Science. "Evidence-Based Trans Health Information." <i>TransfemScience.org</i>. https://transfemscience.org/</li>
-                <li>Acoustic Gender Space. "Voice Training Resources." <i>AcousticGender.space</i>. https://acousticgender.space/</li>
-                <li>Trans Reads Contributors. "Transgender Resource Library." <i>TransReads.org</i>. https://transreads.org/</li>
-                <li>Gender Dysphoria FYI. "Understanding Gender Dysphoria." <i>GenderDysphoria.fyi</i>. https://genderdysphoria.fyi/</li>
-                <li>Reddit Community. "r/NoSurf - Internet Addiction Support." <i>Reddit</i>. https://www.reddit.com/r/nosurf/wiki/index/</li>
-                <li>I Am Sober. "Sobriety Tracking App." <i>IamSober.com</i>. https://iamsober.com/</li>
-                <li>Foundation for a Drug-Free World. "Drug Free Resources." <i>DrugFree.org</i>. https://drugfree.org/</li>
-                <li>DetoxDroid Developers. "DetoxDroid - App Blocker." <i>GitHub</i>. https://github.com/flxapps/DetoxDroid</li>
-                <li>Easy Peasy Method. "Quit Pornography Easily." <i>EasyPeasyMethod.org</i>. https://easypeasymethod.org/</li>
-                <li>Plucky Software. "Plucky Filter - Content Filtering." <i>PluckyFilter.com</i>. https://pluckyfilter.com/</li>
-                <li>Common Sense Media. "Media Reviews & Ratings." <i>CommonSenseMedia.org</i>. https://www.commonsensemedia.org/</li>
-                <li>Sex Addicts Anonymous. "SAA Recovery Program." <i>SAA-Recovery.org</i>. https://saa-recovery.org/</li>
-                <li>SMART Recovery. "Science-Based Recovery Program." <i>SMARTRecovery.org</i>. https://smartrecovery.org/</li>
-                <li>Boostcamp. "Free Workout Programming." <i>Boostcamp.app</i>. https://www.boostcamp.app/</li>
-                <li>Hevy. "Workout Tracker App." <i>HevyApp.com</i>. https://www.hevyapp.com/</li>
-                <li>Strong. "Workout Logger App." <i>Strong.app</i>. https://www.strong.app/</li>
-                <li>Active.com. "Fitness Events & Training." <i>Active.com</i>. https://www.active.com/</li>
-            </ol>
+        <div class="hero-section">
+            <h2>Welcome to Your Health Journey</h2>
+            <p>This website provides evidence-based information and free resources to support your wellbeing. Each section includes key facts, practical tips, and carefully selected tools.</p>
+            <p style="margin-top: 1rem; color: #666;"><strong>Note:</strong> This is educational information. Always consult healthcare professionals for personal medical advice.</p>
         </div>
+
+        <!-- MENTAL HEALTH -->
+        <section id="mental" class="content-section">
+            <h2>🧠 Mental Health & Emotional Wellness</h2>
+            
+            <div class="info-box">
+                <strong>Why It Matters:</strong> Mental health affects how we think, feel, and act. It determines how we handle stress, relate to others, and make choices. Just like physical health, mental health needs attention and care.<sup class="superscript"><a href="#ref1">[1]</a></sup>
+            </div>
+
+            <h3>Key Facts</h3>
+            <div class="key-points">
+                <h4>📊 Important Statistics:</h4>
+                <ul>
+                    <li>1 in 5 adults experiences mental illness each year</li>
+                    <li>50% of lifetime mental illness begins by age 14</li>
+                    <li>Early intervention significantly improves outcomes</li>
+                    <li>Mental health conditions are treatable with proper support</li>
+                </ul>
+            </div>
+
+            <h3>Understanding Common Challenges</h3>
+            <p><strong>Anxiety:</strong> Normal worry becomes problematic when overwhelming. Symptoms include excessive worry, restlessness, difficulty concentrating, and physical symptoms like rapid heartbeat.<sup class="superscript"><a href="#ref2">[2]</a></sup></p>
+            
+            <p><strong>Depression:</strong> More than sadness—persistent hopelessness, loss of interest, sleep/appetite changes, and difficulty functioning. Depression is a medical condition, not weakness.<sup class="superscript"><a href="#ref3">[3]</a></sup></p>
+
+            <p><strong>Stress:</strong> Chronic stress leads to anxiety, depression, digestive issues, and heart disease. Learning healthy coping is essential.<sup class="superscript"><a href="#ref4">[4]</a></sup></p>
+
+            <h3>Proven Strategies</h3>
+            <div class="tip-box">
+                <h4>✅ Evidence-Based Techniques:</h4>
+                <ul>
+                    <li><strong>Meditation:</strong> Regular practice reduces anxiety up to 60%. Even 10 minutes daily helps.<sup class="superscript"><a href="#ref5">[5]</a></sup></li>
+                    <li><strong>Deep Breathing:</strong> The 4-7-8 technique activates relaxation response</li>
+                    <li><strong>Journaling:</strong> Writing processes emotions and identifies patterns</li>
+                    <li><strong>Connection:</strong> Meaningful conversations protect mental health</li>
+                </ul>
+            </div>
+
+            <h3>Free Resources</h3>
+            
+            <a href="https://conversations.movember.com/en/conversations/" target="_blank" class="resource-link">
+                <strong>💬 Movember Conversations Tool</strong>
+                Learn communication techniques for supporting friends and expressing feelings. Teaches how to start meaningful mental health conversations.<sup class="superscript"><a href="#ref6">[6]</a></sup>
+            </a>
+
+            <a href="https://informationisbeautiful.net/visualizations/what-is-meditation-mindfulness-good-for/" target="_blank" class="resource-link">
+                <strong>🧘 Meditation Evidence Guide</strong>
+                Visual breakdown of what meditation helps with based on research. See which practices work for specific conditions.<sup class="superscript"><a href="#ref7">[7]</a></sup>
+            </a>
+
+            <a href="https://docs.google.com/document/d/1KI1kzj6Bjx_O3ggYXfgEuTtOsLiCW0V-JeWpTyX5OOU/edit" target="_blank" class="resource-link">
+                <strong>📋 Coping Skills Document</strong>
+                Extensive list of healthy coping strategies: grounding techniques, self-soothing methods, and distraction strategies for difficult moments.<sup class="superscript"><a href="#ref8">[8]</a></sup>
+            </a>
+
+            <a href="https://mobile.va.gov/app/mindfulness-coach" target="_blank" class="resource-link">
+                <strong>📱 Mindfulness Coach App</strong>
+                Free iOS app with guided exercises, progress tracking, and personalized recommendations for stress management.<sup class="superscript"><a href="#ref9">[9]</a></sup>
+            </a>
+
+            <a href="https://youfeellikeshit.com/" target="_blank" class="resource-link">
+                <strong>🔍 Interactive Self-Care Assessment</strong>
+                Answer questions about your feelings and receive personalized self-care suggestions. Identifies specific areas needing attention.<sup class="superscript"><a href="#ref10">[10]</a></sup>
+            </a>
+
+            <a href="https://philome.la/jace_harr/you-feel-like-shit-an-interactive-self-care-guide/play/index.html" target="_blank" class="resource-link">
+                <strong>🎮 Interactive Self-Care Guide</strong>
+                Game-like tool walking through self-assessment with actionable steps based on responses.<sup class="superscript"><a href="#ref11">[11]</a></sup>
+            </a>
+
+            <div class="warning-box">
+                <h4>⚠️ When to Seek Help:</h4>
+                <p>If you experience persistent sadness, thoughts of self-harm, inability to function, or symptoms lasting more than 2 weeks, reach out to a professional immediately.</p>
+            </div>
+        </section>
+
+        <!-- PHYSICAL HEALTH -->
+        <section id="physical" class="content-section">
+            <h2>💪 Physical Health & Fitness</h2>
+            
+            <div class="info-box">
+                <strong>The Foundation:</strong> Physical health includes nutrition, exercise, sleep, and preventive care. Taking care of your body supports mental health and quality of life.<sup class="superscript"><a href="#ref12">[12]</a></sup>
+            </div>
+
+            <h3>BMI - Body Mass Index</h3>
+            <div class="bmi-section">
+                <h3>Understanding Your BMI</h3>
+                <p>BMI uses height and weight to estimate body composition. It's a screening tool, not diagnostic.</p>
+                
+                <div class="bmi-chart">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/BMI_chart.png" alt="BMI Chart">
+                </div>
+                
+                <p><strong>Categories:</strong> Underweight: &lt;18.5 | Healthy: 18.5-24.9 | Overweight: 25-29.9 | Obesity: ≥30</p>
+                
+                <a href="https://www.nhlbi.nih.gov/calculate-your-bmi" target="_blank" class="bmi-calculator-btn">Calculate Your BMI →</a>
+                
+                <p style="margin-top: 1rem; font-size: 0.9rem;"><em>Note: BMI doesn't account for muscle mass. Athletes may have higher BMIs despite being healthy.<sup class="superscript"><a href="#ref13">[13]</a></sup></em></p>
+            </div>
+
+            <h3>Sleep Essentials</h3>
+            <p>Sleep is when your body repairs itself, consolidates memories, and regulates hormones. Poor sleep links to weight gain, weakened immunity, mood disorders, and decreased cognition.<sup class="superscript"><a href="#ref14">[14]</a></sup></p>
+
+            <div class="key-points">
+                <h4>😴 Sleep Recommendations:</h4>
+                <ul>
+                    <li><strong>Teenagers (14-17):</strong> 8-10 hours</li>
+                    <li><strong>Young Adults (18-25):</strong> 7-9 hours</li>
+                    <li><strong>Adults:</strong> 7-9 hours</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <h4>✅ Better Sleep Tips:</h4>
+                <ul>
+                    <li>Consistent schedule (even weekends)</li>
+                    <li>No screens 1 hour before bed</li>
+                    <li>Cool room (65-68°F / 18-20°C)</li>
+                    <li>Limit caffeine after 2 PM</li>
+                    <li>Relaxing bedtime routine</li>
+                </ul>
+            </div>
+
+            <h3>Flexibility & Mobility</h3>
+            <p>Flexibility training improves range of motion, reduces injury risk, decreases muscle tension, and enhances performance. Regular stretching reduces stress and improves posture.<sup class="superscript"><a href="#ref15">[15]</a></sup></p>
+
+            <h3>Resources</h3>
+
+            <a href="https://kidshealth.org/" target="_blank" class="resource-link">
+                <strong>🏥 KidsHealth.org</strong>
+                Doctor-reviewed health information for teens: illnesses, fitness, nutrition, emotional health.<sup class="superscript"><a href="#ref16">[16]</a></sup>
+            </a>
+
+            <a href="https://incidecoder.com/" target="_blank" class="resource-link">
+                <strong>🧴 Incidecoder - Skincare Science</strong>
+                Evidence-based skincare without marketing hype. Learn what ingredients actually work.<sup class="superscript"><a href="#ref17">[17]</a></sup>
+            </a>
+
+            <a href="https://thefitness.wiki/" target="_blank" class="resource-link">
+                <strong>📚 The Fitness Wiki</strong>
+                Comprehensive resource: workout programs, nutrition basics, supplement science, fitness myths.<sup class="superscript"><a href="#ref18">[18]</a></sup>
+            </a>
+
+            <a href="https://rentry.co/sleepguide" target="_blank" class="resource-link">
+                <strong>😴 Complete Sleep Guide</strong>
+                Sleep science, optimization techniques, troubleshooting, evidence-based supplements.<sup class="superscript"><a href="#ref19">[19]</a></sup>
+            </a>
+
+            <a href="https://clarasguide.valeena.workers.dev/Guides/insomnia-guide/" target="_blank" class="resource-link">
+                <strong>🌙 Insomnia Guide</strong>
+                Understanding and managing insomnia with CBT-I techniques and sleep hygiene protocols.<sup class="superscript"><a href="#ref20">[20]</a></sup>
+            </a>
+
+            <a href="https://ss.fitness/calculators/" target="_blank" class="resource-link">
+                <strong>🔢 Fitness Calculators</strong>
+                TDEE, macros, one-rep max calculators for planning nutrition and training.<sup class="superscript"><a href="#ref21">[21]</a></sup>
+            </a>
+
+            <a href="https://www.reddit.com/r/flexibility/" target="_blank" class="resource-link">
+                <strong>🤸 r/Flexibility Community</strong>
+                Stretching routines, progress tracking, safe flexibility improvement advice.<sup class="superscript"><a href="#ref22">[22]</a></sup>
+            </a>
+
+            <a href="https://github.com/brandonp2412/Flexify" target="_blank" class="resource-link">
+                <strong>📱 Flexify App</strong>
+                Free Android app for tracking flexibility training with guided routines.<sup class="superscript"><a href="#ref23">[23]</a></sup>
+            </a>
+
+            <a href="https://weight-loss-side-effects.netlify.app/" target="_blank" class="resource-link">
+                <strong>⚖️ Weight Loss Side Effects</strong>
+                Important information about potential side effects of weight loss methods.<sup class="superscript"><a href="#ref24">[24]</a></sup>
+            </a>
+
+            <a href="https://www.myfitnesspal.com/" target="_blank" class="resource-link">
+                <strong>📊 MyFitnessPal</strong>
+                Free calorie tracking with extensive food database for awareness of eating patterns.<sup class="superscript"><a href="#ref25">[25]</a></sup>
+            </a>
+        </section>
+
+        <!-- WORKOUT/FITNESS -->
+        <section id="workout" class="content-section">
+            <h2>🏋️ Workout & Fitness Programs</h2>
+            
+            <div class="info-box">
+                <strong>Exercise Benefits:</strong> Regular physical activity improves cardiovascular health, builds strength, boosts mood through endorphins, improves sleep quality, and reduces chronic disease risk.<sup class="superscript"><a href="#ref26">[26]</a></sup>
+            </div>
+
+            <h3>Types of Training</h3>
+            <p><strong>Strength Training:</strong> Builds muscle, increases metabolism, strengthens bones. Recommended 2-3 times weekly.<sup class="superscript"><a href="#ref27">[27]</a></sup></p>
+            <p><strong>Cardiovascular Exercise:</strong> Improves heart health, endurance, and calorie burn. Aim for 150 minutes moderate activity weekly.<sup class="superscript"><a href="#ref28">[28]</a></sup></p>
+            <p><strong>Calisthenics:</strong> Bodyweight training accessible anywhere. Builds functional strength and control.<sup class="superscript"><a href="#ref29">[29]</a></sup></p>
+
+            <h3>Getting Started</h3>
+            <div class="tip-box">
+                <h4>✅ Beginner Tips:</h4>
+                <ul>
+                    <li>Start with 20-30 minute sessions</li>
+                    <li>Focus on form over weight/speed</li>
+                    <li>Rest days are essential for recovery</li>
+                    <li>Progressive overload: gradually increase difficulty</li>
+                    <li>Listen to your body—pain vs. discomfort</li>
+                </ul>
+            </div>
+
+            <h3>Free Workout Resources</h3>
+
+            <a href="https://darebee.com/" target="_blank" class="resource-link">
+                <strong>💪 DAREBEE</strong>
+                Free visual workout programs with no equipment needed. Includes nutrition guides and fitness challenges for all levels.<sup class="superscript"><a href="#ref30">[30]</a></sup>
+            </a>
+
+            <a href="https://www.boostcamp.app/" target="_blank" class="resource-link">
+                <strong>📱 Boostcamp App</strong>
+                Free workout tracker with proven programs from certified trainers. Track progress and follow structured plans.<sup class="superscript"><a href="#ref31">[31]</a></sup>
+            </a>
+
+            <a href="https://www.hevyapp.com/" target="_blank" class="resource-link">
+                <strong>🏋️ Hevy App</strong>
+                Workout tracker with social features. Log exercises, track progress, share routines with community.<sup class="superscript"><a href="#ref32">[32]</a></sup>
+            </a>
+
+            <a href="https://www.hybridcalisthenics.com/" target="_blank" class="resource-link">
+                <strong>🤸 Hybrid Calisthenics</strong>
+                Bodyweight training program focusing on progressive skill development. Accessible for all fitness levels.<sup class="superscript"><a href="#ref33">[33]</a></sup>
+            </a>
+
+            <a href="https://www.strong.app/" target="_blank" class="resource-link">
+                <strong>📊 Strong App</strong>
+                Clean, intuitive workout logger. Track sets, reps, weights with progress charts.<sup class="superscript"><a href="#ref34">[34]</a></sup>
+            </a>
+
+            <a href="https://fithero.app/" target="_blank" class="resource-link">
+                <strong>🎯 FitHero</strong>
+                Workout planning and tracking with exercise library and progress analytics.<sup class="superscript"><a href="#ref35">[35]</a></sup>
+            </a>
+
+            <a href="https://www.active.com/" target="_blank" class="resource-link">
+                <strong>🏃 Active.com</strong>
+                Training plans, race registration, fitness articles for running, cycling, triathlon.<sup class="superscript"><a href="#ref36">[36]</a></sup>
+            </a>
+
+            <a href="https://opentracksapp.com/" target="_blank" class="resource-link">
+                <strong>🗺️ OpenTracks</strong>
+                Open-source GPS tracker for running, cycling, hiking. Privacy-focused alternative to commercial apps.<sup class="superscript"><a href="#ref37">[37]</a></sup>
+            </a>
+
+            <a href="https://gitlab.com/enjoyingfoss/feeel" target="_blank" class="resource-link">
+                <strong>📱 Feeel App</strong>
+                Open-source fitness tracker respecting privacy. Track workouts without data collection.<sup class="superscript"><a href="#ref38">[38]</a></sup>
+            </a>
+
+            <a href="https://buffbook.org/" target="_blank" class="resource-link">
+                <strong>📖 BuffBook</strong>
+                Free exercise encyclopedia with proper form demonstrations and workout templates.<sup class="superscript"><a href="#ref39">[39]</a></sup>
+            </a>
+        </section>
+
+        <!-- NUTRITION -->
+        <section id="nutrition" class="content-section">
+            <h2>🥗 Nutritional Health</h2>
+            
+            <div class="info-box">
+                <strong>Nutrition Fundamentals:</strong> Proper nutrition fuels your body, supports immune function, maintains energy levels, and prevents chronic diseases. Balance is key—no single food defines health.<sup class="superscript"><a href="#ref40">[40]</a></sup>
+            </div>
+
+            <h3>Macronutrients Explained</h3>
+            <p><strong>Carbohydrates:</strong> Primary energy source. Focus on complex carbs (whole grains, vegetables) over simple sugars. Provide 4 calories/gram.<sup class="superscript"><a href="#ref41">[41]</a></sup></p>
+            <p><strong>Protein:</strong> Essential for muscle repair, enzyme production, immune function. Needs vary by activity level (0.8-2.0g per kg bodyweight). Provide 4 calories/gram.<sup class="superscript"><a href="#ref42">[42]</a></sup></p>
+            <p><strong>Fats:</strong> Crucial for hormone production, nutrient absorption, brain health. Prioritize unsaturated fats. Provide 9 calories/gram.<sup class="superscript"><a href="#ref43">[43]</a></sup></p>
+
+            <h3>Hydration</h3>
+            <div class="key-points">
+                <h4>💧 Water Importance:</h4>
+                <ul>
+                    <li>Regulates body temperature</li>
+                    <li>Transports nutrients and oxygen</li>
+                    <li>Removes waste products</li>
+                    <li>Lubricates joints</li>
+                    <li>Aim for 2-3 liters daily (varies by activity/climate)</li>
+                </ul>
+            </div>
+
+            <h3>Caffeine Awareness</h3>
+            <p>Caffeine is a stimulant affecting the central nervous system. Moderate intake (up to 400mg/day for adults) is generally safe, but excess causes anxiety, insomnia, and dependency.<sup class="superscript"><a href="#ref44">[44]</a></sup></p>
+            
+            <div class="warning-box">
+                <h4>⚠️ Caffeine Safety:</h4>
+                <p>400mg/day is the recommended maximum for adults. Energy drinks combined with alcohol or excessive amounts can be dangerous. Watch for: rapid heartbeat, anxiety, tremors, nausea.</p>
+            </div>
+
+            <h3>Nutrition Resources</h3>
+
+            <a href="https://world.openfoodfacts.org/" target="_blank" class="resource-link">
+                <strong>🔍 Open Food Facts</strong>
+                <em>Website & App</em><br>
+                Crowdsourced database of 2+ million products worldwide. Scan barcodes to see ingredients, nutrition info, additives, and health ratings.<sup class="superscript"><a href="#ref45">[45]</a></sup>
+            </a>
+
+            <a href="https://cronometer.com/" target="_blank" class="resource-link">
+                <strong>📊 Cronometer</strong>
+                Detailed nutrition tracker showing micronutrients (vitamins/minerals) not just calories. Great for ensuring nutritional adequacy.<sup class="superscript"><a href="#ref46">[46]</a></sup>
+            </a>
+
+            <a href="https://www.nutritionix.com/" target="_blank" class="resource-link">
+                <strong>🍽️ Nutritionix</strong>
+                Large verified food database with restaurant items. Track meals and understand portion sizes.<sup class="superscript"><a href="#ref47">[47]</a></sup>
+            </a>
+
+            <a href="https://nutritionsource.hsph.harvard.edu/" target="_blank" class="resource-link">
+                <strong>🎓 Harvard Nutrition Source</strong>
+                Evidence-based nutrition information from Harvard School of Public Health. Unbiased, research-backed guidance.<sup class="superscript"><a href="#ref48">[48]</a></sup>
+            </a>
+
+            <a href="https://www.eatthismuch.com/" target="_blank" class="resource-link">
+                <strong>🍴 Eat This Much</strong>
+                Automatic meal planner generating recipes based on your calorie and macro goals. Saves planning time.<sup class="superscript"><a href="#ref49">[49]</a></sup>
+            </a>
+
+            <a href="https://www.mealime.com/" target="_blank" class="resource-link">
+                <strong>📱 Mealime</strong>
+                Simple meal planning app with grocery lists. Focus on whole foods with minimal ingredients.<sup class="superscript"><a href="#ref50">[50]</a></sup>
+            </a>
+
+            <a href="https://www.caffeineinformer.com/death-by-caffeine" target="_blank" class="resource-link">
+                <strong>☕ Caffeine Informer</strong>
+                Database of caffeine content in drinks/foods. Calculator showing safe limits based on your weight.<sup class="superscript"><a href="#ref51">[51]</a></sup>
+            </a>
+
+            <a href="https://www.southtees.nhs.uk/wp-content/uploads/2022/08/Urine-colour-chart.pdf" target="_blank" class="resource-link">
+                <strong>💧 Hydration Chart</strong>
+                NHS urine color chart to check hydration status. Clear to pale yellow = well hydrated.<sup class="superscript"><a href="#ref52">[52]</a></sup>
+            </a>
+
+            <a href="https://github.com/davidhealey/waistline" target="_blank" class="resource-link">
+                <strong>📱 Waistline App</strong>
+                Open-source calorie counter focused on simplicity and privacy. No ads, no data selling.<sup class="superscript"><a href="#ref53">[53]</a></sup>
+            </a>
+
+            <a href="https://codeberg.org/epinez/Energize/" target="_blank" class="resource-link">
+                <strong>⚡ Energize App</strong>
+                Open-source nutrition and fasting tracker. Monitor eating windows and nutritional intake.<sup class="superscript"><a href="#ref54">[54]</a></sup>
+            </a>
+        </section>
+
+        <!-- SEXUAL HEALTH -->
+        <section id="sexual" class="content-section">
+            <h2>💗 Sexual Health</h2>
+            
+            <div class="info-box">
+                <strong>Comprehensive Care:</strong> Sexual health includes physical, emotional, mental, and social wellbeing related to sexuality. It requires positive, respectful approach to relationships and sexual experiences.<sup class="superscript"><a href="#ref55">[55]</a></sup>
+            </div>
+
+            <h3>Key Topics</h3>
+            <p><strong>Contraception:</strong> Multiple options exist—barrier methods (condoms), hormonal (pill, patch, IUD), permanent (sterilization). Effectiveness varies; condoms also prevent STIs.<sup class="superscript"><a href="#ref56">[56]</a></sup></p>
+            
+            <p><strong>STI Prevention:</strong> Regular testing, barrier methods, vaccination (HPV, Hepatitis B), and open communication with partners reduce risk. Many STIs are asymptomatic.<sup class="superscript"><a href="#ref57">[57]</a></sup></p>
+
+            <p><strong>Consent:</strong> Must be enthusiastic, informed, ongoing, and reversible. "No" means no, silence isn't consent, and consent can be withdrawn anytime.<sup class="superscript"><a href="#ref58">[58]</a></sup></p>
+
+            <p><strong>Pregnancy:</strong> Understanding fertility cycles, early signs, and options empowers informed decisions. Prenatal care is crucial for healthy pregnancies.<sup class="superscript"><a href="#ref59">[59]</a></sup></p>
+
+            <h3>Sexual Health Resources</h3>
+
+            <a href="https://www.plannedparenthood.org/" target="_blank" class="resource-link">
+                <strong>🏥 Planned Parenthood</strong>
+                Comprehensive sexual health services: contraception, STI testing, pregnancy care, education. Sliding scale fees available.<sup class="superscript"><a href="#ref60">[60]</a></sup>
+            </a>
+
+            <a href="https://www.scarleteen.com/" target="_blank" class="resource-link">
+                <strong>📚 Scarleteen</strong>
+                Inclusive, comprehensive sex education for teens and young adults. Covers relationships, identity, safety, pleasure.<sup class="superscript"><a href="#ref61">[61]</a></sup>
+            </a>
+
+            <a href="https://safe2choose.org/" target="_blank" class="resource-link">
+                <strong>🌍 Safe2Choose</strong>
+                Confidential counseling on pregnancy options, abortion access, and reproductive health globally.<sup class="superscript"><a href="#ref62">[62]</a></sup>
+            </a>
+
+            <a href="https://www.womenonweb.org/en/women-on-web/" target="_blank" class="resource-link">
+                <strong>💊 Women on Web</strong>
+                Information and access to medication abortion in regions with restricted access. Medical supervision provided.<sup class="superscript"><a href="#ref63">[63]</a></sup>
+            </a>
+
+            <a href="https://americanpregnancy.org/resources/pregnancy-calculator/" target="_blank" class="resource-link">
+                <strong>🤰 Pregnancy Calculator</strong>
+                Estimate due date, track pregnancy weeks, understand fetal development stages.<sup class="superscript"><a href="#ref64">[64]</a></sup>
+            </a>
+
+            <a href="https://www.babycenter.com/" target="_blank" class="resource-link">
+                <strong>👶 BabyCenter</strong>
+                Pregnancy and parenting information: week-by-week development, health tips, community support.<sup class="superscript"><a href="#ref65">[65]</a></sup>
+            </a>
+        </section>
+
+        <!-- TRANS HEALTH -->
+        <section id="trans" class="content-section">
+            <h2>🏳️‍⚧️ Transgender Health</h2>
+            
+            <div class="info-box">
+                <strong>Affirming Care:</strong> Transgender health encompasses physical, mental, and social wellbeing specific to trans experiences. Gender-affirming care improves quality of life and mental health outcomes.<sup class="superscript"><a href="#ref66">[66]</a></sup>
+            </div>
+
+            <h3>Hormone Replacement Therapy (HRT)</h3>
+            <p><strong>Feminizing HRT:</strong> Typically includes estrogen and testosterone blockers. Changes include breast development, softer skin, fat redistribution, decreased muscle mass. Some changes reversible, some permanent.<sup class="superscript"><a href="#ref67">[67]</a></sup></p>
+            
+            <p><strong>Masculinizing HRT:</strong> Testosterone therapy causes voice deepening, facial/body hair growth, increased muscle mass, cessation of menstruation. Many changes are permanent.<sup class="superscript"><a href="#ref68">[68]</a></sup></p>
+
+            <div class="warning-box">
+                <h4>⚠️ Important HRT Considerations:</h4>
+                <ul>
+                    <li>Regular blood tests monitor hormone levels and liver function</li>
+                    <li>Dosage should be individualized—more isn't faster</li>
+                    <li>Some changes take months to years</li>
+                    <li>Medical supervision reduces risks</li>
+                    <li>Informed consent models available in many areas</li>
+                </ul>
+            </div>
+
+            <h3>Voice Training</h3>
+            <p>Voice modification can help align vocal presentation with gender identity. Techniques focus on pitch, resonance, intonation, and speech patterns. Professional speech therapy is most effective but self-training resources exist.<sup class="superscript"><a href="#ref69">[69]</a></sup></p>
+
+            <h3>Trans Health Resources</h3>
+
+            <a href="https://transharmreduction.org/healthcare-resources" target="_blank" class="resource-link">
+                <strong>🛡️ Trans Harm Reduction</strong>
+                Practical guides for safer DIY HRT, injection techniques, sourcing medications, monitoring health markers.<sup class="superscript"><a href="#ref70">[70]</a></sup>
+            </a>
+
+            <a href="https://transfemscience.org/misc/" target="_blank" class="resource-link">
+                <strong>🔬 Transfem Science</strong>
+                Research-based information on transfeminine health, HRT protocols, study citations, community knowledge.<sup class="superscript"><a href="#ref71">[71]</a></sup>
+            </a>
+
+            <a href="https://genderdysphoria.fyi/" target="_blank" class="resource-link">
+                <strong>❓ Understanding Gender Dysphoria</strong>
+                Educational resource explaining dysphoria, euphoria, questioning, and pathways to care.<sup class="superscript"><a href="#ref72">[72]</a></sup>
+            </a>
+
+            <a href="https://acousticgender.space/" target="_blank" class="resource-link">
+                <strong>🎤 Acoustic Gender</strong>
+                Voice training resources including exercises, progress tracking, and community support for voice feminization/masculinization.<sup class="superscript"><a href="#ref73">[73]</a></sup>
+            </a>
+
+            <a href="https://devextras.com/voicetools/" target="_blank" class="resource-link">
+                <strong>🎛️ Voice Tools</strong>
+                Real-time voice changing software for practice and exploration. Helps understand target vocal ranges.<sup class="superscript"><a href="#ref74">[74]</a></sup>
+            </a>
+
+            <a href="https://transreads.org/" target="_blank" class="resource-link">
+                <strong>📖 Trans Reads</strong>
+                Curated collection of trans-related articles, studies, guides organized by topic for easy access.<sup class="superscript"><a href="#ref75">[75]</a></sup>
+            </a>
+
+            <a href="https://transrightsmap.tgeu.org/" target="_blank" class="resource-link">
+                <strong>🗺️ Trans Rights Map</strong>
+                Global overview of legal rights, protections, and restrictions for transgender people by country.<sup class="superscript"><a href="#ref76">[76]</a></sup>
+            </a>
+
+            <a href="https://diyhrt.info/" target="_blank" class="resource-link">
+                <strong>💉 DIY HRT Guide</strong>
+                Information for those pursuing self-managed hormone therapy including safety protocols and monitoring.<sup class="superscript"><a href="#ref77">[77]</a></sup>
+            </a>
+        </section>
+
+        <!-- DETOX/SOBRIETY -->
+        <section id="detox" class="content-section">
+            <h2>🌱 Detox & Digital Sobriety</h2>
+            
+            <div class="info-box">
+                <strong>Healthy Habits:</strong> Reducing harmful behaviors—whether substances or digital—improves mental clarity, sleep, relationships, and overall wellbeing. Recovery is a journey, not perfection.<sup class="superscript"><a href="#ref78">[78]</a></sup>
+            </div>
+
+            <h3>Digital Wellness</h3>
+            <p>Excessive screen time and social media use link to anxiety, depression, poor sleep, and reduced attention span. Digital detox periods can reset habits and improve mental health.<sup class="superscript"><a href="#ref79">[79]</a></sup></p>
+
+            <div class="key-points">
+                <h4>📱 Signs of Problematic Use:</h4>
+                <ul>
+                    <li>Checking phone immediately upon waking</li>
+                    <li>Phantom vibration syndrome</li>
+                    <li>Anxiety when separated from device</li>
+                    <li>Scrolling mindlessly for hours</li>
+                    <li>Neglecting responsibilities or relationships</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <h4>✅ Digital Detox Strategies:</h4>
+                <ul>
+                    <li>Set app time limits (iOS Screen Time, Digital Wellbeing on Android)</li>
+                    <li>Remove social media apps from home screen</li>
+                    <li>Designate phone-free zones (bedroom, dining table)</li>
+                    <li>Turn off non-essential notifications</li>
+                    <li>Schedule regular offline activities</li>
+                    <li>Use grayscale mode to reduce appeal</li>
+                </ul>
+            </div>
+
+            <h3>Substance Recovery</h3>
+            <p>Recovery from substance use involves physical, psychological, and social healing. Support systems, coping strategies, and professional help increase success rates.<sup class="superscript"><a href="#ref80">[80]</a></sup></p>
+
+            <h3>Sobriety Resources</h3>
+
+            <a href="https://www.reddit.com/r/nosurf/wiki/index/" target="_blank" class="resource-link">
+                <strong>📵 r/NoSurf Guide</strong>
+                Comprehensive wiki on reducing mindless internet use. Strategies, tools, success stories from community.<sup class="superscript"><a href="#ref81">[81]</a></sup>
+            </a>
+
+            <a href="https://github.com/flxapps/DetoxDroid" target="_blank" class="resource-link">
+                <strong>📱 DetoxDroid</strong>
+                Open-source Android app limiting app usage, blocking distractions, building healthier phone habits.<sup class="superscript"><a href="#ref82">[82]</a></sup>
+            </a>
+
+            <a href="https://iamsober.com/en/site/home" target="_blank" class="resource-link">
+                <strong>🎯 I Am Sober</strong>
+                Habit tracking app for sobriety. Daily pledges, progress tracking, community support for various addictions.<sup class="superscript"><a href="#ref83">[83]</a></sup>
+            </a>
+
+            <a href="https://drugfree.org/" target="_blank" class="resource-link">
+                <strong>🏥 Drug Free World</strong>
+                Resources for families, prevention education, treatment options, understanding addiction.<sup class="superscript"><a href="#ref84">[84]</a></sup>
+            </a>
+
+            <a href="https://github.com/LeoColman/Petals" target="_blank" class="resource-link">
+                <strong>🌸 Petals App</strong>
+                Open-source sobriety counter tracking clean time, milestones, and providing motivational support.<sup class="superscript"><a href="#ref85">[85]</a></sup>
+            </a>
+        </section>
+
+        <!-- RECOVERY SUPPORT -->
+        <section id="recovery" class="content-section">
+            <h2>💚 Recovery Support & Resources</h2>
+            
+            <div class="info-box">
+                <strong>Recovery is Possible:</strong> Whether recovering from addiction, unhealthy behaviors, or mental health challenges, support exists. Recovery looks different for everyone—find what works for you.<sup class="superscript"><a href="#ref86">[86]</a></sup>
+            </div>
+
+            <h3>Understanding Addiction</h3>
+            <p>Addiction is a chronic brain disorder affecting reward, motivation, and memory. It's not a moral failing but a treatable condition. Genetics, environment, and trauma all play roles.<sup class="superscript"><a href="#ref87">[87]</a></sup></p>
+
+            <h3>Recovery Approaches</h3>
+            <p><strong>12-Step Programs:</strong> Structured peer support following established steps. Includes AA, NA, SA. Emphasizes surrender, amends, and helping others.<sup class="superscript"><a href="#ref88">[88]</a></sup></p>
+            
+            <p><strong>SMART Recovery:</strong> Science-based approach using cognitive behavioral techniques. Focuses on self-empowerment and practical tools rather than disease model.<sup class="superscript"><a href="#ref89">[89]</a></sup></p>
+
+            <p><strong>Harm Reduction:</strong> Minimizing negative consequences while working toward change. Recognizes that any positive step matters, even if abstinence isn't immediate goal.<sup class="superscript"><a href="#ref90">[90]</a></sup></p>
+
+            <h3>Content Filtering & Protection</h3>
+            <p>For those working to avoid unwanted content, filters and accountability tools provide barriers during vulnerable moments. These work best combined with underlying behavior change work.<sup class="superscript"><a href="#ref91">[91]</a></sup></p>
+
+            <h3>Recovery Resources</h3>
+
+            <a href="https://easypeasymethod.org/" target="_blank" class="resource-link">
+                <strong>📕 Easy Peasy Method</strong>
+                Free book adapting Allen Carr's approach for pornography addiction. Focuses on mindset change rather than willpower.<sup class="superscript"><a href="#ref92">[92]</a></sup>
+            </a>
+
+            <a href="https://quitporneasily.com/" target="_blank" class="resource-link">
+                <strong>🚫 Quit Porn Easily</strong>
+                Step-by-step guide using cognitive techniques to overcome compulsive behaviors.<sup class="superscript"><a href="#ref93">[93]</a></sup>
+            </a>
+
+            <a href="https://pluckyfilter.com/" target="_blank" class="resource-link">
+                <strong>🛡️ Plucky Filter</strong>
+                Content filtering software with customizable blocks, scheduling, and accountability features.<sup class="superscript"><a href="#ref94">[94]</a></sup>
+            </a>
+
+            <a href="https://cleanbrowsing.org/filters" target="_blank" class="resource-link">
+                <strong>🔒 CleanBrowsing</strong>
+                DNS-based family filtering service blocking adult content at network level. Free option available.<sup class="superscript"><a href="#ref95">[95]</a></sup>
+            </a>
+
+            <a href="https://www.commonsensemedia.org/" target="_blank" class="resource-link">
+                <strong>📺 Common Sense Media</strong>
+                Age ratings and reviews for movies, games, apps. Helps identify appropriate content and understand media messages.<sup class="superscript"><a href="#ref96">[96]</a></sup>
+            </a>
+
+            <a href="https://www.unconsentingmedia.org/" target="_blank" class="resource-link">
+                <strong>⚠️ Unconsenting Media</strong>
+                Database tagging films/shows for sexual violence, allowing viewers to avoid triggering content.<sup class="superscript"><a href="#ref97">[97]</a></sup>
+            </a>
+
+            <a href="https://saa-recovery.org/" target="_blank" class="resource-link">
+                <strong>🤝 SAA Recovery</strong>
+                Sex Addicts Anonymous—12-step program for recovery from compulsive sexual behavior.<sup class="superscript"><a href="#ref98">[98]</a></sup>
+            </a>
+
+            <a href="https://smartrecovery.org/" target="_blank" class="resource-link">
+                <strong>🧠 SMART Recovery</strong>
+                Science-based addiction recovery program teaching practical self-management tools. Online and in-person meetings.<sup class="superscript"><a href="#ref99">[99]</a></sup>
+            </a>
+
+            <a href="https://cosa-recovery.org/" target="_blank" class="resource-link">
+                <strong>💙 COSA Recovery</strong>
+                Compulsive Sexual Behaviors Anonymous supporting partners, family, and loved ones affected by another's behavior.<sup class="superscript"><a href="#ref100">[100]</a></sup>
+            </a>
+        </section>
+
+        <!-- REFERENCES -->
+        <section class="references">
+            <h2>📚 References & Resources</h2>
+            <ol>
+                <li id="ref1">World Health Organization. "Mental health: Strengthening our response." WHO, 2022.</li>
+                <li id="ref2">National Institute of Mental Health. "Mental Illness." NIMH, 2023.</li>
+                <li id="ref3">Kessler RC, et al. "Lifetime prevalence and age-of-onset distributions of mental disorders." World Health Organization, 2007.</li>
+                <li id="ref4">American Psychological Association. "Stress effects on the body." APA, 2023.</li>
+                <li id="ref5">Goyal M, et al. "Meditation programs for psychological stress and well-being." JAMA Internal Medicine, 2014.</li>
+                <li id="ref6">Movember Foundation. "Conversations Tool." Movember.com, 2023.</li>
+                <li id="ref7">Information is Beautiful. "What is Meditation & Mindfulness Good For?" 2023.</li>
+                <li id="ref8">DBT Self-Help. "Coping Skills Document." Google Docs, 2023.</li>
+                <li id="ref9">VA Mobile Health. "Mindfulness Coach App." mobile.va.gov, 2023.</li>
+                <li id="ref10">You Feel Like Shit. "Interactive Self-Care." youfeellikeshit.com, 2023.</li>
+                <li id="ref11">Jace Harr. "You Feel Like Shit - Interactive Guide." philome.la, 2023.</li>
+                <li id="ref12">Centers for Disease Control. "Physical Health Basics." CDC.gov, 2023.</li>
+                <li id="ref13">Mayo Clinic. "BMI calculator." MayoClinic.org, 2023.</li>
+                <li id="ref14">National Sleep Foundation. "Sleep Duration Recommendations." SleepFoundation.org, 2023.</li>
+                <li id="ref15">American Council on Exercise. "Benefits of Flexibility." ACEFitness.org, 2023.</li>
+                <li id="ref16">Nemours Foundation. "KidsHealth.org." 2023.</li>
+                <li id="ref17">Incidecoder. "Skincare Science." incidecoder.com, 2023.</li>
+                <li id="ref18">The Fitness Wiki. "Comprehensive Fitness Resource." thefitness.wiki, 2023.</li>
+                <li id="ref19">Rentry. "Sleep Guide." rentry.co/sleepguide, 2023.</li>
+                <li id="ref20">Clara's Guide. "Insomnia Guide." 2023.</li>
+                <li id="ref21">Steel Supplements. "Fitness Calculators." ss.fitness, 2023.</li>
+                <li id="ref22">Reddit. "r/Flexibility Community." reddit.com/r/flexibility, 2023.</li>
+                <li id="ref23">Brandon P. "Flexify App." GitHub, 2023.</li>
+                <li id="ref24">Weight Loss Side Effects. "Safety Information." netlify.app, 2023.</li>
+                <li id="ref25">MyFitnessPal. "Calorie Counter." myfitnesspal.com, 2023.</li>
+                <li id="ref26">CDC. "Benefits of Physical Activity." CDC.gov, 2023.</li>
+                <li id="ref27">American College of Sports Medicine. "Strength Training Guidelines." ACSM.org, 2023.</li>
+                <li id="ref28">WHO. "Physical Activity Guidelines." WHO.int, 2020.</li>
+                <li id="ref29">Hybrid Calisthenics. "Bodyweight Training." hybridcalisthenics.com, 2023.</li>
+                <li id="ref30">DAREBEE. "Visual Workouts." darebee.com, 2023.</li>
+                <li id="ref31">Boostcamp. "Workout Tracker." boostcamp.app, 2023.</li>
+                <li id="ref32">Hevy. "Workout Logger." hevyapp.com, 2023.</li>
+                <li id="ref33">Hybrid Calisthenics. "Progressive Training." hybridcalisthenics.com, 2023.</li>
+                <li id="ref34">Strong. "Workout App." strong.app, 2023.</li>
+                <li id="ref35">FitHero. "Fitness Planning." fithero.app, 2023.</li>
+                <li id="ref36">Active. "Training Plans." active.com, 2023.</li>
+                <li id="ref37">OpenTracks. "GPS Tracker." opentracksapp.com, 2023.</li>
+                <li id="ref38">EnjoyingFOSS. "Feeel App." GitLab, 2023.</li>
+                <li id="ref39">BuffBook. "Exercise Encyclopedia." buffbook.org, 2023.</li>
+                <li id="ref40">Harvard T.H. Chan School of Public Health. "Nutrition Source." hsph.harvard.edu, 2023.</li>
+                <li id="ref41">Mayo Clinic. "Carbohydrates." MayoClinic.org, 2023.</li>
+                <li id="ref42">Academy of Nutrition and Dietetics. "Protein Intake." EatRight.org, 2023.</li>
+                <li id="ref43">American Heart Association. "Dietary Fats." heart.org, 2023.</li>
+                <li id="ref44">FDA. "Caffeine Safety." FDA.gov, 2023.</li>
+                <li id="ref45">Open Food Facts. "Food Database." world.openfoodfacts.org, 2023.</li>
+                <li id="ref46">Cronometer. "Nutrition Tracker." cronometer.com, 2023.</li>
+                <li id="ref47">Nutritionix. "Food Database." nutritionix.com, 2023.</li>
+                <li id="ref48">Harvard. "Nutrition Source." nutritionsource.hsph.harvard.edu, 2023.</li>
+                <li id="ref49">Eat This Much. "Meal Planner." eatthismuch.com, 2023.</li>
+                <li id="ref50">Mealime. "Meal Planning." mealime.com, 2023.</li>
+                <li id="ref51">Caffeine Informer. "Caffeine Database." caffeineinformer.com, 2023.</li>
+                <li id="ref52">South Tees NHS. "Urine Colour Chart." southtees.nhs.uk, 2022.</li>
+                <li id="ref53">David Healey. "Waistline App." GitHub, 2023.</li>
+                <li id="ref54">Epinez. "Energize App." Codeberg, 2023.</li>
+                <li id="ref55">WHO. "Sexual Health Definition." WHO.int, 2023.</li>
+                <li id="ref56">Planned Parenthood. "Birth Control Methods." plannedparenthood.org, 2023.</li>
+                <li id="ref57">CDC. "STI Prevention." CDC.gov, 2023.</li>
+                <li id="ref58">RAINN. "Consent." RAINN.org, 2023.</li>
+                <li id="ref59">American Pregnancy Association. "Pregnancy Information." americanpregnancy.org, 2023.</li>
+                <li id="ref60">Planned Parenthood. "Services." plannedparenthood.org, 2023.</li>
+                <li id="ref61">Scarleteen. "Sex Education." scarleteen.com, 2023.</li>
+                <li id="ref62">Safe2Choose. "Counseling." safe2choose.org, 2023.</li>
+                <li id="ref63">Women on Web. "Abortion Access." womenonweb.org, 2023.</li>
+                <li id="ref64">American Pregnancy. "Calculator." americanpregnancy.org, 2023.</li>
+                <li id="ref65">BabyCenter. "Pregnancy Tracking." babycenter.com, 2023.</li>
+                <li id="ref66">World Professional Association for Transgender Health. "Standards of Care." WPATH.org, 2022.</li>
+                <li id="ref67">Transfem Science. "Feminizing HRT." transfemscience.org, 2023.</li>
+                <li id="ref68">UCSF Center of Excellence. "Masculinizing Hormones." transcare.ucsf.edu, 2023.</li>
+                <li id="ref69">American Speech-Language-Hearing Association. "Gender-Affirming Voice Care." ASHA.org, 2023.</li>
+                <li id="ref70">Trans Harm Reduction. "Healthcare Resources." transharmreduction.org, 2023.</li>
+                <li id="ref71">Transfem Science. "Research Library." transfemscience.org, 2023.</li>
+                <li id="ref72">Gender Dysphoria FYI. "Education." genderdysphoria.fyi, 2023.</li>
+                <li id="ref73">Acoustic Gender. "Voice Training." acousticgender.space, 2023.</li>
+                <li id="ref74">DevExtras. "Voice Tools." devextras.com, 2023.</li>
+                <li id="ref75">Trans Reads. "Resource Collection." transreads.org, 2023.</li>
+                <li id="ref76">TGEU. "Trans Rights Map." transrightsmap.tgeu.org, 2023.</li>
+                <li id="ref77">DIY HRT Info. "Self-Managed Care." diyhrt.info, 2023.</li>
+                <li id="ref78">National Institute on Drug Abuse. "Principles of Drug Addiction Treatment." NIDA.nih.gov, 2023.</li>
+                <li id="ref79">Twenge JM, Campbell WK. "Associations between screen time and mental health." JAMA Pediatrics, 2019.</li>
+                <li id="ref80">Substance Abuse and Mental Health Services Administration. "Recovery Support." SAMHSA.gov, 2023.</li>
+                <li id="ref81">Reddit. "r/NoSurf Wiki." reddit.com/r/nosurf, 2023.</li>
+                <li id="ref82">FLX Apps. "DetoxDroid." GitHub, 2023.</li>
+                <li id="ref83">I Am Sober. "Habit Tracker." iamsober.com, 2023.</li>
+                <li id="ref84">Drug Free World. "Addiction Resources." drugfree.org, 2023.</li>
+                <li id="ref85">Leo Colman. "Petals App." GitHub, 2023.</li>
+                <li id="ref86">National Recovery Month. "Recovery is Possible." SAMHSA.gov, 2023.</li>
+                <li id="ref87">American Society of Addiction Medicine. "Definition of Addiction." ASAM.org, 2023.</li>
+                <li id="ref88">Alcoholics Anonymous. "12 Steps." AA.org, 2023.</li>
+                <li id="ref89">SMART Recovery. "Science-Based Approach." smartrecovery.org, 2023.</li>
+                <li id="ref90">Harm Reduction Coalition. "Principles." harmreduction.org, 2023.</li>
+                <li id="ref91">Fight the New Drug. "Content Filters." fightthenewdrug.org, 2023.</li>
+                <li id="ref92">Easy Peasy Method. "Free Book." easypeasymethod.org, 2023.</li>
+                <li id="ref93">Quit Porn Easily. "Recovery Guide." quitporneasily.com, 2023.</li>
+                <li id="ref94">Plucky. "Content Filter." pluckyfilter.com, 2023.</li>
+                <li id="ref95">CleanBrowsing. "DNS Filtering." cleanbrowsing.org, 2023.</li>
+                <li id="ref96">Common Sense Media. "Media Reviews." commonsensemedia.org, 2023.</li>
+                <li id="ref97">Unconsenting Media. "Content Warnings." unconsentingmedia.org, 2023.</li>
+                <li id="ref98">Sex Addicts Anonymous. "Recovery Program." saa-recovery.org, 2023.</li>
+                <li id="ref99">SMART Recovery. "Meetings & Tools." smartrecovery.org, 2023.</li>
+                <li id="ref100">COSA. "Partner Support." cosa-recovery.org, 2023.</li>
+            </ol>
+        </section>
     </div>
 
-    <script>
-        function showLanding() {
-            document.getElementById('landingPage').style.display = 'flex';
-            document.getElementById('mentalPage').classList.remove('active');
-            document.getElementById('physicalPage').classList.remove('active');
-            document.getElementById('nutritionPage').classList.remove('active');
-            document.getElementById('referencesSection').style.display = 'none';
-            window.scrollTo(0, 0);
-        }
-
-        function showPage(page) {
-            event.preventDefault();
-            document.getElementById('landingPage').style.display = 'none';
-            
-            // Hide all pages first
-            document.getElementById('mentalPage').classList.remove('active');
-            document.getElementById('physicalPage').classList.remove('active');
-            document.getElementById('nutritionPage').classList.remove('active');
-            
-            // Show selected page
-            document.getElementById(page + 'Page').classList.add('active');
-            document.getElementById('referencesSection').style.display = 'block';
-            window.scrollTo(0, 0);
-        }
-
-        // Handle browser back button
-        window.addEventListener('popstate', function(event) {
-            if (window.location.hash === '') {
-                showLanding();
-            }
-        });
-    </script>
+    <footer>
+        <p>Student Health Hub - Educational Resource</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">This website provides general information only. Consult healthcare professionals for personal medical advice.</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">All linked resources belong to their respective owners.</p>
+    </footer>
 </body>
 </html>
